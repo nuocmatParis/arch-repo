@@ -1,38 +1,37 @@
-# Maintainer: Entailz <entail-wraps0r at icloud dot com>
+# Maintainer: Peter Jung && Lysec
+# Contributor: Entailz <entail-wraps0r at icloud dot com>
 
 _pkgname=quickshell
 pkgname="$_pkgname-git"
-pkgver=0.3.0.r0.g59e9c47
-pkgrel=1
+pkgver=0.2.0.r1.g783b971
+pkgrel=2
 pkgdesc='Flexible toolkit for making desktop shells with QtQuick'
 arch=(x86_64 aarch64)
 url='https://git.outfoxxed.me/quickshell/quickshell'
-options=(!strip)
 license=('LGPL-3.0-only')
-depends=(
-  'qt6-declarative'
-  'qt6-base'
-  'jemalloc'
-  'qt6-svg'
-  'libpipewire'
-  'libxcb'
-  'wayland'
-  'libdrm'
-  'mesa'
-	'cpptrace'
-	'polkit'
-)
-makedepends=(
-	'vulkan-headers'
-  'spirv-tools'
-  'qt6-shadertools'
-  'wayland'
-  'wayland-protocols'
-  'cli11'
-  'ninja'
-  'cmake'
-  'git'
-)
+depends=(libgcc libstdc++ #libgcc_s.so libstdc++.so
+         glibc # libc.so libm.so
+         hicolor-icon-theme
+         jemalloc libjemalloc.so
+         libdrm # libdrm.so
+         libglvnd libEGL.so libOpenGL.so
+         libpipewire libpipewire-0.3.so
+         libxcb # libxcb.so
+         mesa # libgbm.so
+         pam libpam.so
+         polkit
+         qt6-base # libQt6Core.so libQt6DBus.so libQt6Gui.so libQt6Network.so libQt6Widgets.so
+         qt6-declarative # libQt6Qml.so libQt6Quick.so
+         qt6-svg
+         qt6-wayland # libQt6WaylandClient.so
+         wayland libwayland-client.so)
+makedepends=(cli11
+             cmake
+             git
+             ninja
+             qt6-shadertools
+             spirv-tools
+             wayland-protocols)
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 
@@ -51,12 +50,15 @@ pkgver() {
 
 build() {
   cd "$_pkgname"
-  cmake -GNinja -B build \
-    -DCMAKE_BUILD_TYPE="RelWithDebInfo" \
-    -DCMAKE_INSTALL_PREFIX=/usr \
-    -DDISTRIBUTOR="AUR (package: quickshell-git)" \
-    -DINSTALL_QML_PREFIX=lib/qt6/qml
-
+  local cmake_options=(
+    -D CMAKE_BUILD_TYPE=RelWithDebInfo
+    -D DISTRIBUTOR='CachyOS Linux'
+    -D DISTRIBUTOR_DEBUGINFO_AVAILABLE=Yes
+    -D CRASH_REPORTER=Off
+    -D CMAKE_INSTALL_PREFIX=/usr
+    -D INSTALL_QML_PREFIX=lib/qt6/qml
+  )
+  cmake -G Ninja -B build -W no-dev "${cmake_options[@]}"
   cmake --build build
 }
 
@@ -64,5 +66,5 @@ package() {
   install -Dm644 "quickshell-check.hook" -t "$pkgdir/usr/share/libalpm/hooks"
   cd "$_pkgname"
   DESTDIR="$pkgdir" cmake --install build
-  install -Dm644 "LICENSE" -t "$pkgdir/usr/share/licenses/$_pkgname"
+  install -Dm0644 -t "$pkgdir/usr/share/licenses/$_pkgname/" LICENSE
 }
