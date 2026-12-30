@@ -21,6 +21,17 @@ ttf-ms-win11-base
 ttf-vietnamese-tcvn3
 ttf-vietnamese-vni
 
+# Java Backend, SQL Server & DevOps
+jetbrains-toolbox
+visual-studio-code-bin
+bruno-bin
+postman-bin
+redisinsight-bin
+go-sqlcmd
+k6-bin
+ngrok
+cloudflared-bin
+
 # Utilities & Dev Tools
 localsend
 ripdrag
