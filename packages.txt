@@ -36,6 +36,7 @@ cloudflared-bin
 localsend
 ripdrag
 yuzufox-git
+google-chrome
 rscode
 pyrefly
 omp-bun
